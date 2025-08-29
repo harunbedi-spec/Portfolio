@@ -1,0 +1,261 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Your Name — Portfolio (U.S. Visa)</title>
+  <meta name="description" content="Compact, credible portfolio website with education, projects, experience and contact information for U.S. visa applications.">
+  <meta property="og:title" content="Your Name — Portfolio" />
+  <meta property="og:description" content="Education • Projects • Experience • Contact" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="" />
+  <meta name="color-scheme" content="light dark" />
+  <style>
+    :root {
+      --bg: #0b0c10;
+      --panel: #111317;
+      --muted: #9aa3b2;
+      --text: #e7ecf3;
+      --brand: #5b8cfa;
+      --brand-2: #7fd1ae;
+      --ring: rgba(91,140,250,.35);
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    @media (prefers-color-scheme: light) {
+      :root { --bg:#f7f8fb; --panel:#ffffff; --muted:#546071; --text:#0f172a; --ring: rgba(91,140,250,.25);}  
+      body { background: var(--bg); color: var(--text); }
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body { margin:0; font:16px/1.55 system-ui, -apple-system, Segoe UI, Roboto, Inter, Arial, sans-serif; background:var(--bg); color:var(--text); }
+    a { color: var(--brand); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width:min(1100px, 92%); margin-inline:auto; }
+    .nav { position:sticky; top:0; backdrop-filter:saturate(180%) blur(10px); background:color-mix(in hsl, var(--panel) 82%, transparent); border-bottom:1px solid color-mix(in hsl, var(--muted) 30%, transparent); z-index:10; }
+    .nav-inner { display:flex; align-items:center; justify-content:space-between; gap:14px; padding:12px 0; }
+    .brand { display:flex; align-items:center; gap:10px; font-weight:700; letter-spacing:.3px; }
+    .avatar { width:38px; height:38px; border-radius:50%; background:linear-gradient(135deg,var(--brand),var(--brand-2)); box-shadow: var(--shadow); }
+    .nav a.btn { padding:8px 14px; border:1px solid color-mix(in hsl, var(--brand) 55%, #fff 0%); border-radius:999px; text-decoration:none; font-weight:600; }
+    .grid { display:grid; gap:26px; }header.hero { padding:46px 0 24px; }
+.hero-card { display:grid; gap:18px; grid-template-columns: 110px 1fr; align-items:center; background: var(--panel); border:1px solid color-mix(in hsl, var(--muted) 25%, transparent); border-radius: var(--radius); padding:18px; box-shadow: var(--shadow); }
+.hero .photo { width:110px; height:110px; border-radius:14px; background:linear-gradient(135deg, #1f2330, #0e1016); border:1px dashed color-mix(in hsl, var(--muted) 35%, transparent); display:grid; place-items:center; color:var(--muted); font-size:12px; }
+.hero h1 { margin:0; font-size:28px; letter-spacing:.2px; }
+.meta { display:flex; flex-wrap:wrap; gap:10px 14px; color:var(--muted); font-size:14px; }
+.tags { display:flex; gap:8px; flex-wrap:wrap; }
+.tag { background: color-mix(in hsl, var(--brand) 18%, var(--panel)); color: var(--text); padding:6px 10px; border-radius:999px; font-size:12px; border:1px solid color-mix(in hsl, var(--brand) 35%, transparent); }
+
+section { scroll-margin-top: 80px; }
+.section-card { background: var(--panel); border:1px solid color-mix(in hsl, var(--muted) 25%, transparent); border-radius: var(--radius); padding:20px; box-shadow: var(--shadow); }
+.section-title { margin:0 0 12px; font-size:20px; letter-spacing:.3px; display:flex; align-items:center; justify-content:space-between; }
+
+.list { display:grid; gap:16px; }
+.item { display:grid; gap:6px; padding:14px; border:1px solid color-mix(in hsl, var(--muted) 25%, transparent); border-radius:12px; }
+.item h3 { margin:0; font-size:16px; }
+.item .when { color:var(--muted); font-size:13px; }
+.item p { margin:2px 0 0; }
+
+.projects { display:grid; gap:16px; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.project { border:1px solid color-mix(in hsl, var(--muted) 25%, transparent); border-radius:14px; overflow:hidden; display:grid; grid-template-rows: 160px auto; background:linear-gradient(180deg, color-mix(in hsl, var(--panel) 75%, #000), var(--panel)); }
+.thumb { background: repeating-linear-gradient(45deg, #10131a, #10131a 10px, #0c0e13 10px, #0c0e13 20px); display:grid; place-items:center; color:var(--muted); font-size:12px; border-bottom:1px solid color-mix(in hsl, var(--muted) 25%, transparent); }
+.project-body { padding:14px; display:grid; gap:6px; }
+.project h3 { margin:0; font-size:16px; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; }
+.chip { font-size:12px; padding:4px 8px; border-radius:999px; background: color-mix(in hsl, var(--muted) 10%, transparent); border:1px solid color-mix(in hsl, var(--muted) 30%, transparent); color: var(--muted); }
+.links { display:flex; gap:10px; margin-top:6px; }
+
+footer { color:var(--muted); font-size:14px; padding:24px 0 60px; text-align:center; }
+.toolbar { position: fixed; right: 16px; bottom: 16px; display:flex; gap:10px; z-index:50; }
+.fab { border:1px solid color-mix(in hsl, var(--brand) 35%, transparent); background: linear-gradient(135deg, var(--brand), var(--brand-2)); color:white; border-radius:999px; padding:10px 14px; font-weight:700; box-shadow: var(--shadow); cursor:pointer; }
+
+/* print-friendly */
+@media print {
+  .nav, .toolbar { display:none !important; }
+  body { background:white; color:black; }
+  .section-card, .hero-card { box-shadow:none; }
+  a { text-decoration: none; color: black; }
+}
+
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Your Full Legal Name",
+    "url": "https://your-domain.example",
+    "email": "mailto:you@example.com",
+    "alumniOf": [{"@type":"CollegeOrUniversity","name":"Istanbul Technical University"}],
+    "sameAs": [
+      "https://www.linkedin.com/in/your-username",
+      "https://github.com/your-username"
+    ],
+    "hasOccupation": {"@type":"Occupation","name":"Student / Research & Development"}
+  }
+  </script>
+</head>
+<body>
+  <!-- QUICK EDIT NOTES (delete after editing):
+    1) Replace EVERY placeholder (Your Name, program, GPA, dates, etc.)
+    2) Keep content in English for U.S. visa reviewers.
+    3) Add 3–6 concise projects with links or PDFs.
+    4) Use the PRINT button to export to PDF if asked.
+  -->  <nav class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="avatar" aria-hidden="true"></div>
+        <span>Your Name</span>
+      </div>
+      <div class="meta">
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </nav>  <header class="hero container">
+    <div class="hero-card">
+      <div class="photo">Add Photo</div>
+      <div>
+        <h1>Your Full Legal Name</h1>
+        <div class="meta">
+          <span><strong>Location:</strong> Istanbul, Türkiye</span>
+          <span><strong>Email:</strong> you@example.com</span>
+          <span><strong>Phone:</strong> +90 5xx xxx xx xx</span>
+          <span><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/your-username">/in/your-username</a></span>
+          <span><strong>GitHub:</strong> <a href="https://github.com/your-username">/your-username</a></span>
+        </div>
+        <div class="tags" style="margin-top:8px">
+          <span class="tag">Undergraduate — Materials Engineering</span>
+          <span class="tag">Data-Driven Projects</span>
+          <span class="tag">R&D Focus</span>
+          <span class="tag">English B2–C1</span>
+        </div>
+      </div>
+    </div>
+  </header>  <main class="container grid" style="margin-top: 10px;">
+    <section id="about" class="section-card">
+      <h2 class="section-title">About</h2>
+      <p>
+        I am an undergraduate student at Istanbul Technical University with an interest in energy and data-driven problem solving. 
+        I maintain a strong GPA while pursuing hands-on projects in materials and analytics. This page summarizes my background, selected coursework, and tangible work.
+      </p>
+    </section><section id="education" class="section-card">
+  <h2 class="section-title">Education</h2>
+  <div class="list">
+    <div class="item">
+      <h3>Istanbul Technical University — B.Sc. in Materials Engineering</h3>
+      <div class="when">Sep 2024 — Present • GPA: 3.8/4.0 (update)</div>
+      <p>Relevant coursework: Calculus, Physics, General Chemistry (Lab), Turkish. Planning a business minor / MBA after graduation.</p>
+    </div>
+  </div>
+</section>
+
+<section id="experience" class="section-card">
+  <h2 class="section-title">Experience</h2>
+  <div class="list">
+    <div class="item">
+      <h3>Intern / Volunteer — Energy & Battery Recycling (Planned)</h3>
+      <div class="when">2025 — 2026</div>
+      <p>Goal: gain sector experience in battery recycling and energy systems; prepare for a future startup initiative in the field.</p>
+    </div>
+    <div class="item">
+      <h3>Student Projects & Research Assistant (Part-time)</h3>
+      <div class="when">2024 — Present</div>
+      <p>Supporting lab coursework and project documentation. Collaboration, documentation in English, and basic data analysis.</p>
+    </div>
+  </div>
+</section>
+
+<section id="projects" class="section-card">
+  <h2 class="section-title">Selected Projects</h2>
+  <div class="projects">
+    <article class="project">
+      <div class="thumb">Project Image / Poster</div>
+      <div class="project-body">
+        <h3>Project Title #1 — Course / Personal</h3>
+        <p>One-sentence impact statement about what you built, measured, or proved.</p>
+        <div class="chips">
+          <span class="chip">Python</span>
+          <span class="chip">Data Analysis</span>
+          <span class="chip">Lab</span>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank" rel="noopener">Report/PDF</a>
+          <a href="#" target="_blank" rel="noopener">Repository</a>
+        </div>
+      </div>
+    </article>
+    <article class="project">
+      <div class="thumb">Project Image / Poster</div>
+      <div class="project-body">
+        <h3>Project Title #2 — Competition / Personal</h3>
+        <p>Describe the problem, your role, and a numeric result if possible.</p>
+        <div class="chips">
+          <span class="chip">Excel</span>
+          <span class="chip">Visualization</span>
+          <span class="chip">Materials</span>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank" rel="noopener">Slides</a>
+          <a href="#" target="_blank" rel="noopener">Live Demo</a>
+        </div>
+      </div>
+    </article>
+    <article class="project">
+      <div class="thumb">Project Image / Poster</div>
+      <div class="project-body">
+        <h3>Project Title #3 — Lab</h3>
+        <p>Add brief context, methods used, and outcome.</p>
+        <div class="chips">
+          <span class="chip">Chemistry</span>
+          <span class="chip">Lab Report</span>
+        </div>
+        <div class="links">
+          <a href="#" target="_blank" rel="noopener">PDF</a>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="skills" class="section-card">
+  <h2 class="section-title">Skills</h2>
+  <div class="tags">
+    <span class="tag">Python</span>
+    <span class="tag">Excel / Sheets</span>
+    <span class="tag">Basic Lab Techniques</span>
+    <span class="tag">Documentation</span>
+    <span class="tag">English (B2–C1)</span>
+    <span class="tag">Time Management</span>
+  </div>
+</section>
+
+<section id="contact" class="section-card">
+  <h2 class="section-title">Contact</h2>
+  <div class="list">
+    <div class="item">
+      <h3>Email</h3>
+      <p><a href="mailto:you@example.com">you@example.com</a></p>
+    </div>
+    <div class="item">
+      <h3>LinkedIn</h3>
+      <p><a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener">linkedin.com/in/your-username</a></p>
+    </div>
+    <div class="item">
+      <h3>GitHub / Portfolio Links</h3>
+      <p><a href="https://github.com/your-username" target="_blank" rel="noopener">github.com/your-username</a></p>
+    </div>
+  </div>
+</section>
+
+  </main>  <footer class="container">
+    <p>Last updated: 2025-08-29 • © Your Name. All rights reserved.</p>
+  </footer>  <div class="toolbar">
+    <button class="fab" onclick="window.print()">Print / Save as PDF</button>
+    <a class="fab" href="#contact" style="text-decoration:none; display:inline-grid; place-items:center;">Contact</a>
+  </div>
+</body>
+</html>
